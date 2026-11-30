@@ -202,12 +202,21 @@
   .wtsum{font-size:14px;color:var(--mut);margin-top:10px}.wtsum b{color:var(--txt);font-size:16px}.up{color:var(--ok)}.dn{color:#ff9f0a}
   .spark{width:100%;height:40px;margin-top:8px}
   .wtlist{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.wtlist span{font-size:12px;color:var(--mut);background:#2c2c2e;border-radius:8px;padding:4px 8px}.wtlist b{color:var(--txt);margin-left:6px}
+  /* 2026-11-29: done card no empty body, meta wraps cleanly, sticky workout bar (Hevy/Fitbod pattern from the Mobbin research) */
+  details.ex.done .body{display:none}details.ex.done[open]>summary{border-bottom:0;margin-bottom:0}
+  details.ex .sets{white-space:normal}
+  #gbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));z-index:6;display:none;gap:6px;padding:6px;border-radius:999px;background:rgba(28,28,30,.92);border:1px solid var(--line);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 6px 24px rgba(0,0,0,.5)}
+  #gbar.on{display:flex}
+  #gbar button{font:inherit;font-size:14px;font-weight:600;color:var(--txt);background:#2c2c2e;border:0;border-radius:999px;padding:9px 14px;cursor:pointer;white-space:nowrap}
+  #gbar button.run{background:var(--ok);color:#04210d;min-width:92px}
+  body.hasbar{padding-bottom:84px}
 </style>
 </head>
 <body>
 <div class="wrap">
 <nav class="tabs" id="tabs"></nav>
 <main id="main"></main>
+<div id="gbar" role="toolbar" aria-label="Workout"><button data-g="jump">Workout ↓</button><button data-g="120">Rest 2:00</button><button data-g="180">Rest 3:00</button></div>
 <section class="notes" id="notes"><h2 class="nh">Guides</h2>
 <details id="tools"><summary>Tools worth having</summary>
 <p><b>Hevy (free app):</b> log every set. Shows last week's weights so you know when to go up. Free tier is enough.</p>
@@ -320,7 +329,7 @@ const TT="https://www.tiktok.com/@rajandroh/video/", YT="https://www.youtube.com
 // i: photo key (img/<i>-x.jpg wrong, img/<i>-ok.jpg right); x: has a wrong photo; w: wide photos
 const L={
  chestpress:{n:"Seated Chest Press",m:"Seated chest press machine",w:"Chest",i:"chestpress",x:1,v:YT+"Qu7-ceCvq7w",
-  c:["Back flat on the pad, handles level with mid-chest","Shoulders down and back, not rolling forward","Control the way back; don't lock your elbows"]},
+  c:["Back flat on the pad, handles level with mid-chest","Elbows ~45° from your body, not flared out; squeeze your chest at the end","Control the way back; don't lock your elbows"]},
  incline:{n:"Incline Dumbbell Press",m:"Dumbbells + bench set low (15–30°)",w:"Upper chest",i:"incline",x:1,v:TT+"7690741436286881037",
   c:["Keep the bench low; higher turns it into a shoulder press","Shoulders pinned back, elbows ~45° (not flared wide)","Lower beside your upper chest, press up and slightly in"]},
  pecdeck:{n:"Pec Deck (chest fly)",m:"Pec deck machine, chest setting (face out, handles in front)",w:"Chest",i:"pecdeck",x:1,v:YT+"Dy4Bl-ituTo",
@@ -417,7 +426,7 @@ const PLAN=[
   E("neckcurl","2 × 15",{note:"At home. Light, posture only."}),E("neckext","2 × 15",{note:"At home."})]},
  {d:"Tue",split:"Pull",f:"Pull A: Deadlift day + cardio",min:"~85 min",ex:[
   E("deadlift","1 × 5+, then 2 × 5 lighter",{note:"Main lift. Start at 95 lb. Warm up first (bar, then halfway). One all-out set of clean reps, then 2 sets of 5 at ~85% of that weight. Add 10 lb every session you get 5+."}),
-  E("pulldown","3 × 8–12",{load:"~120 lb"}),E("csrow","3 × 8–12",{note:"Taken? Seated cable row."}),
+  E("pulldown","3 × 8–12",{load:"~120 lb",note:"Every ~6 weeks, swap the wide bar for the close-grip V-handle for a change."}),E("csrow","3 × 8–12",{note:"Taken? Seated cable row."}),
   E("facepull","5 × 15–20",{note:"Light. Rear shoulders + posture."}),E("shrug","3 × 10–12",{note:"Heavy. Hold the top 1 sec. Traps."}),E("hammer","4 × 8–12"),E("curl","4 × 8–12",{note:"Preacher bench free? Do these there instead: one arm, palm up, 2 sec down to almost straight, elbow glued to the pad."}),
   E("bike","15–20 min",{note:"Cardio after lifting, never before. Easy-moderate pace."})]},
  {d:"Wed",split:"Legs",f:"Legs + Abs",min:"~75 min",ex:[
@@ -433,8 +442,8 @@ const PLAN=[
   E("neckcurl","2 × 15",{note:"At home. Light, posture only."}),E("neckext","2 × 15",{note:"At home."})]},
  {d:"Fri",split:"Pull",f:"Pull B: Row day + cardio",min:"~80 min",ex:[
   E("bbrow","4 × 5, then 1 × 5+",{note:"Main lift. Start at 65 lb. Add 5 lb every session you get all your reps."}),
-  E("pulldown","3 × 8–12",{load:"~120 lb"}),E("csrow","3 × 8–12",{note:"Taken? Seated cable row."}),
-  E("revfly","3 × 12–20"),E("shrug","3 × 10–12"),E("bayesian","3 × 10–15 per arm"),E("hammer","2 × 10–15"),
+  E("pulldown","3 × 8–12",{load:"~120 lb",note:"Every ~6 weeks, swap the wide bar for the close-grip V-handle for a change."}),E("csrow","3 × 8–12",{note:"Taken? Seated cable row."}),
+  E("revfly","3 × 12–20"),E("shrug","3 × 10–12"),E("bayesian","3 × 10–15 per arm",{note:"Superset: go straight into hammer curls, no rest. Rest 90 sec, then repeat."}),E("hammer","2 × 10–15"),
   E("bike","15–20 min",{note:"Cardio after lifting, never before. Easy-moderate pace."})]},
  {d:"Sat",split:"Legs",f:"Legs + Abs",min:"~75 min",ex:[
   E("legpress","3 × 8–12"),E("rdl","3 × 8–12"),E("legcurl","3 × 10–15"),E("legext","2 × 10–15"),
@@ -579,6 +588,7 @@ function render(){
  tabs.innerHTML=`<div class="wkbar"><button data-wk="-1" aria-label="Previous week">‹</button><span>${wkOff===0?'This week':MON[mon.getMonth()]+' '+mon.getDate()+' – '+(mon.getMonth()===sun.getMonth()?'':MON[sun.getMonth()]+' ')+sun.getDate()}</span><button data-wk="1" aria-label="Next week">›</button><button class="pv${view==='progress'?' on':''}" data-view="${view==='progress'?'day':'progress'}">${view==='progress'?'Back to today':'Progress'}</button></div>`+
   PLAN.map((d,i)=>{const dt=dateFor(i), st=dayState(i), isT=ymd(dt)===ymd(new Date());
   return `<button class="tab${i===cur&&view==='day'?' on':''}${isT?' today':''}" data-t="${i}"><small>${d.d}</small><b>${dt.getDate()}</b><span class="split">${d.split}</span><i class="${st}"></i></button>`}).join('');
+ const gymDay=view==='day'&&!PLAN[cur].restday; gbar.classList.toggle('on',gymDay); document.body.classList.toggle('hasbar',gymDay);
  if(view==='progress'){main.innerHTML=progressView(); return;}
  const day=PLAN[cur], dt=dateFor(cur), isT=ymd(dt)===ymd(new Date()), kick=isT?'Today':isFuture(dt)?'Coming up':'Past day', done=getDone(cur);
  const lifts=day.ex.map((e,j)=>[e,j]).filter(([e])=>!e.jaw), jaw=day.ex.map((e,j)=>[e,j]).filter(([e])=>e.jaw);
@@ -597,6 +607,16 @@ function render(){
   ${day.restday?block('Weekly','',list('w',WEEK,done)+`<div style="margin-top:10px">${weightBox()}</div>`,pre('w',WEEK),done):''}`;
 }
 
+// sticky workout bar: jump to the lifts + rest timer (no saved data)
+const gbar=document.getElementById('gbar'); let rT=null, rEnd=0;
+function restStop(){clearInterval(rT); rT=null; gbar.querySelectorAll('[data-g="120"],[data-g="180"]').forEach(b=>{b.classList.remove('run'); b.textContent='Rest '+(+b.dataset.g/60)+':00';});}
+gbar.onclick=ev=>{const b=ev.target.closest('[data-g]'); if(!b)return; const g=b.dataset.g;
+ if(g==='jump'){const h=[...main.querySelectorAll('details.blk')].find(d=>d.querySelector('.bh b')?.textContent==='Gym'); if(h){h.open=true; window.scrollTo({top:h.getBoundingClientRect().top+window.scrollY-tabs.offsetHeight-8,behavior:'smooth'});} return;}
+ if(b.classList.contains('run')){restStop(); return;}
+ restStop(); rEnd=Date.now()+g*1000; b.classList.add('run');
+ const tickT=()=>{const left=Math.max(0,Math.round((rEnd-Date.now())/1000)); b.textContent=left?Math.floor(left/60)+':'+String(left%60).padStart(2,'0')+' ✕':'Go!';
+  if(!left){clearInterval(rT); rT=null; try{navigator.vibrate&&navigator.vibrate([300,150,300]);}catch(e){} setTimeout(()=>{if(!rT)restStop();},4000);}};
+ tickT(); rT=setInterval(tickT,250);};
 tabs.onclick=ev=>{
  const w=ev.target.closest('[data-wk]'); if(w){wkOff+=+w.dataset.wk; view='day'; render(); return;}
  const v=ev.target.closest('[data-view]'); if(v){view=v.dataset.view; if(view==='day'){wkOff=0;cur=today;} render(); window.scrollTo(0,0); return;}
